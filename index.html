@@ -1,430 +1,619 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KING TOP Store</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
-  body { background: #141418; color: #ffffff; padding: 12px; padding-bottom: 90px; }
-  body.light { background: #f3f4f6; color: #111827; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KING TOP | متجر الشحن والخدمات الرقمية</title>
+  <style>
+    :root {
+      --bg-dark: #0b0e14;
+      --bg-card: #151a23;
+      --bg-card-hover: #1e2533;
+      --primary: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #263042;
+      --success: #10b981;
+    }
 
-  .container { max-width: 900px; margin: 0 auto; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
 
-  .navbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 14px; }
-  .brand-logo { font-weight: bold; font-size: 22px; color: #ffd700; cursor: pointer; user-select: none; }
-  .nav-actions { display: flex; gap: 8px; }
-  .icon-btn {
-    height: 38px; padding: 0 12px; border-radius: 20px; border: 1px solid #2f2f3a;
-    background: #23232b; color: #fff; font-weight: bold; font-size: 13px; cursor: pointer;
-    display: flex; align-items: center; gap: 5px;
-  }
-  body.light .icon-btn { background: #fff; color: #111; border-color: #ddd; }
-  .badge { background: #00c853; color: #fff; border-radius: 50%; padding: 2px 6px; font-size: 11px; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
 
-  .search-box { margin-bottom: 16px; }
-  .search-box input {
-    width: 100%; padding: 13px 16px; border-radius: 25px; border: 1px solid #2f2f3a;
-    background: #212129; color: #fff; font-size: 14px; outline: none;
-  }
-  body.light .search-box input { background: #fff; color: #111; border-color: #ccc; }
+    header {
+      background: #111827;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
 
-  .sec-title { font-size: 18px; font-weight: bold; margin: 18px 0 12px; display: flex; justify-content: space-between; align-items: center; }
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--primary);
+      text-decoration: none;
+    }
 
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 20px 16px; }
 
-  .card {
-    background: #23232b; border-radius: 16px; overflow: hidden; border: 1px solid #2f2f3a;
-    cursor: pointer; display: flex; flex-direction: column; text-align: center;
-  }
-  body.light .card { background: #fff; border-color: #ddd; }
-  .card:active { transform: scale(0.97); }
+    .hero {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), #0f172a);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .hero h1 { font-size: 1.45rem; color: var(--primary); margin-bottom: 6px; }
+    .hero p { color: var(--text-muted); font-size: 0.9rem; }
 
-  .card-top {
-    background: radial-gradient(circle at 50% 45%, #e9d5ff 0%, #a855f7 45%, #581c87 100%);
-    padding: 8px 5px 12px; display: flex; flex-direction: column; align-items: center;
-  }
-  .card-brand { font-size: 9px; font-weight: bold; color: #3b0764; margin-bottom: 5px; }
-  .card-icon {
-    width: 54px; height: 54px; border-radius: 14px; background: #18181b;
-    border: 2px solid rgba(255,255,255,0.8); display: flex; align-items: center;
-    justify-content: center; font-size: 28px; box-shadow: 0 5px 10px rgba(0,0,0,0.4);
-  }
-  .pedestal {
-    width: 64px; height: 9px; background: linear-gradient(180deg, #f3e8ff, #c084fc);
-    border-radius: 50%; margin-top: -4px;
-  }
-  .card-name {
-    padding: 10px 4px; font-size: 12px; font-weight: bold;
-    flex: 1; display: flex; align-items: center; justify-content: center;
-  }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 600px) {
+      .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    }
 
-  .hidden { display: none !important; }
-  .back-btn {
-    background: #9333ea; color: #fff; border: none; padding: 7px 14px;
-    border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer;
-  }
-  .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .pkg-card {
-    background: #23232b; border: 1px solid #2f2f3a; border-radius: 14px;
-    padding: 14px; text-align: center;
-  }
-  body.light .pkg-card { background: #fff; border-color: #ddd; }
-  .pkg-card b { display: block; font-size: 14px; margin-bottom: 6px; }
-  .pkg-price { color: #ffd700; font-size: 18px; font-weight: bold; margin-bottom: 10px; }
-  .btn-buy {
-    width: 100%; background: #00c853; color: #fff; border: none; padding: 9px;
-    border-radius: 9px; font-weight: bold; font-size: 13px; cursor: pointer; margin-bottom: 6px;
-  }
-  .btn-cart {
-    width: 100%; background: #32323e; color: #fff; border: none; padding: 8px;
-    border-radius: 9px; font-weight: bold; font-size: 12px; cursor: pointer;
-  }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+    }
+    .card:active, .card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--primary);
+    }
 
-  .bottom-bar {
-    position: fixed; bottom: 0; left: 0; right: 0; background: #141418;
-    border-top: 1px solid #2f2f3a; padding: 10px 14px; display: flex; gap: 10px; z-index: 500;
-  }
-  body.light .bottom-bar { background: #fff; border-color: #ddd; }
-  .bottom-bar button {
-    flex: 1; padding: 12px; border-radius: 25px; font-weight: bold; font-size: 14px; cursor: pointer; border: none;
-  }
-  .btn-login { background: #9333ea; color: #fff; }
-  .btn-reg { background: #23232b; color: #fff; border: 1px solid #2f2f3a !important; }
+    .card-bg {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .card-bg svg { width: 76px; height: 76px; display: block; }
+    .card-txt { font-size: 0.95rem; font-weight: 800; }
+    .card-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; }
+    .pkg-price {
+      margin-top: 8px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: var(--success);
+      font-weight: 900;
+      font-size: 0.9rem;
+      padding: 3px 12px;
+      border-radius: 8px;
+    }
 
-  .modal {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85);
-    align-items: center; justify-content: center; padding: 15px; z-index: 1000;
-  }
-  .modal.open { display: flex; }
-  .modal-box {
-    background: #23232b; color: #fff; padding: 20px; border-radius: 18px;
-    width: 100%; max-width: 390px; border: 1px solid #a855f7; text-align: center;
-  }
-  .modal-box h3 { color: #ffd700; margin-bottom: 8px; }
-  .modal-box input, .modal-box select {
-    width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #3f3f4e;
-    background: #141418; color: #fff; margin: 8px 0 12px; text-align: center; font-size: 14px;
-  }
-  .modal-btns { display: flex; gap: 10px; }
-  .modal-btns button { flex: 1; padding: 12px; border-radius: 10px; border: none; font-weight: bold; cursor: pointer; }
-  .btn-ok { background: #00c853; color: #fff; }
-  .btn-no { background: #3f3f4e; color: #fff; }
-</style>
+    /* نظام التنقل بالروابط المباشرة */
+    .page-view { display: none; }
+    #home { display: block; }
+    body:has(.page-view:target) #home { display: none; }
+    .page-view:target { display: block; }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      background: var(--bg-card);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding-right: 10px;
+      border-right: 4px solid var(--primary);
+    }
+    .back-btn {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+
+    /* بطاقة إتمام الطلب وطرق الدفع */
+    .order-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .order-summary {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .form-group input:focus { border-color: var(--primary); }
+
+    /* خيارات الدفع بدون الحاجة لجافاسكربت */
+    .pay-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pay-radio { display: none; }
+    .pay-label {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: block;
+    }
+    .pay-radio:checked + .pay-label {
+      border-color: var(--primary);
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--primary);
+    }
+
+    .pay-details {
+      display: none;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .order-card:has(.r-sham:checked) .d-sham { display: block; }
+    .order-card:has(.r-thiqa:checked) .d-thiqa { display: block; }
+    .order-card:has(.r-manual:checked) .d-manual { display: block; }
+
+    .qr-img {
+      width: 185px;
+      height: 185px;
+      object-fit: contain;
+      background: #fff;
+      padding: 8px;
+      border-radius: 14px;
+      margin: 8px auto;
+      display: block;
+    }
+    .code-box {
+      background: #151a23;
+      border: 1px dashed var(--primary);
+      color: var(--primary);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.82rem;
+      word-break: break-all;
+      margin: 8px 0;
+      user-select: all;
+    }
+    .copy-btn {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      background: #f59e0b;
+      color: #000;
+      font-weight: 900;
+      font-size: 1rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="navbar">
-    <div class="brand-logo" onclick="logoTap()">👑 KING TOP</div>
-    <div class="nav-actions">
-      <button class="icon-btn" onclick="openCart()">🛒 السلة <span class="badge" id="cartBadge">0</span></button>
-      <button class="icon-btn" onclick="toggleTheme()">☀️</button>
-    </div>
-  </div>
+  <header>
+    <a href="#home" class="logo">👑 KING TOP</a>
+    <a href="https://wa.me/84995359108" target="_blank" class="back-btn">تواصل واتساب 💬</a>
+  </header>
 
-  <div class="search-box">
-    <input type="text" id="searchBox" onkeyup="filterGames()" placeholder="🔍 ابحث عن لعبة أو شبكة...">
-  </div>
+  <div class="container">
 
-  <div id="homeView">
-    <div class="sec-title">🎮 شحن الألعاب</div>
-    <div class="grid" id="gamesGrid">
-      <div class="card" onclick="openGame('فري فاير', 'أدخل ID فري فاير', '100 جوهرة|1.2$', '310 جوهرة|3.5$', '520 جوهرة|5.5$')">
-        <div class="card-top"><div class="card-brand">👑 KING TOP</div><div class="card-icon">🔥</div><div class="pedestal"></div></div>
-        <div class="card-name">فري فاير</div>
+    <!-- 1. الصفحة الرئيسية: الأقسام الأربعة -->
+    <div id="home">
+      <div class="hero">
+        <h1>أهلاً بك في متجر KING TOP</h1>
+        <p>اختر القسم، ثم اللعبة والباقة وطريقة الدفع المناسبة لك</p>
       </div>
-      <div class="card" onclick="openGame('بوبجي عالمي', 'أدخل ID بوبجي', '60 UC|1$', '325 UC|5$', '660 UC|10$')">
-        <div class="card-top"><div class="card-brand">👑 KING TOP</div><div class="card-icon">🎯</div><div class="pedestal"></div></div>
-        <div class="card-name">بوبجي عالمي</div>
-      </div>
-      <div class="card" onclick="openGame('بوبجي لايت', 'أدخل ID بوبجي لايت', '100 BC|1.5$', '300 BC|4$')">
-        <div class="card-top"><div class="card-brand">👑 KING TOP</div><div class="card-icon">🪂</div><div class="pedestal"></div></div>
-        <div class="card-name">بوبجي لايت</div>
-      </div>
-      <div class="card" onclick="openGame('بوبجي تركي', 'أدخل ID بوبجي', '60 UC تركي|1$', '325 UC تركي|4.8$')">
-        <div class="card-top"><div class="card-brand">👑 KING TOP</div><div class="card-icon">🇹🇷</div><div class="pedestal"></div></div>
-        <div class="card-name">بوبجي تركي</div>
-      </div>
-      <div class="card" onclick="openGame('كلاش أوف كلانس', 'أدخل Tag القرية (#)', 'تذكرة ذهبية|7$', '80 جوهرة|1.2$')">
-        <div class="card-top"><div class="card-brand">👑 KING TOP</div><div class="card-icon">⚔️</div><div class="pedestal"></div></div>
-        <div class="card-name">كلاش أوف كلانس</div>
-      </div>
-      <div class="card" onclick="openGame('كلاش رويال', 'أدخل Tag الحساب (#)', 'باس رويال|7$', 'باس الماسي|12$')">
-        <div class="card-top"><div class="card-brand">👑 KING TOP</div><div class="card-icon">👑</div><div class="pedestal"></div></div>
-        <div class="card-name">كلاش رويال</div>
-      </div>
-      <div class="card" onclick="openGame('Hay Day', 'أدخل Tag المزرعة (#)', 'فارم باس|5.5$', '130 ماسة|5$')">
-        <div class="card-top"><div class="card-brand">👑 KING TOP</div><div class="card-icon">🐔</div><div class="pedestal"></div></div>
-        <div class="card-name">Hay Day</div>
-      </div>
-      <div class="card" onclick="openGame('جواكر', 'أدخل رقم اللاعب', '10,000 توكنز|1.5$', '50,000 توكنز|7$')">
-        <div class="card-top"><div class="card-brand">👑 KING TOP</div><div class="card-icon">🃏</div><div class="pedestal"></div></div>
-        <div class="card-name">جواكر</div>
-      </div>
-      <div class="card" onclick="openGame('CALL OF DUTY', 'أدخل UID الخاص بك', '80 CP|1.2$', '420 CP|5.5$')">
-        <div class="card-top"><div class="card-brand">👑 KING TOP</div><div class="card-icon">🔫</div><div class="pedestal"></div></div>
-        <div class="card-name">CALL OF DUTY</div>
+
+      <div class="grid">
+        <a href="#cat-games" class="card">
+          <div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#d97706"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="30">🎮</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">GAMES</text></svg></div>
+          <div class="card-txt">شحن الألعاب</div>
+          <div class="card-sub">اضغط للدخول</div>
+        </a>
+
+        <a href="#cat-telecom" class="card">
+          <div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#059669"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="30">📱</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">TELECOM</text></svg></div>
+          <div class="card-txt">الرصيد والاتصالات</div>
+          <div class="card-sub">اضغط للدخول</div>
+        </a>
+
+        <a href="#cat-subs" class="card">
+          <div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#7c3aed"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="30">📺</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">VIP SUBS</text></svg></div>
+          <div class="card-txt">الاشتراكات الرقمية</div>
+          <div class="card-sub">اضغط للدخول</div>
+        </a>
+
+        <a href="#cat-social" class="card">
+          <div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#db2777"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="30">🚀</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">SOCIAL</text></svg></div>
+          <div class="card-txt">دعم الصفحات</div>
+          <div class="card-sub">اضغط للدخول</div>
+        </a>
       </div>
     </div>
 
-    <div class="sec-title">📱 الرصيد والاتصالات</div>
-    <div class="grid" id="telecomGrid">
-      <div class="card" onclick="openGame('رصيد MTN', 'أدخل رقم MTN (09xxxxxxxx)', 'رصيد 5000|5$', 'باقة 5GB|8$')">
-        <div class="card-top"><div class="card-brand">👑 KING TOP</div><div class="card-icon">🟡</div><div class="pedestal"></div></div>
-        <div class="card-name">رصيد MTN</div>
+    <!-- 2. قسم الألعاب -->
+    <div id="cat-games" class="page-view">
+      <div class="nav-bar">
+        <div class="section-title">🎮 شحن الألعاب</div>
+        <a href="#home" class="back-btn">رجوع للأقسام ➔</a>
       </div>
-      <div class="card" onclick="openGame('رصيد Syriatel', 'أدخل رقم سيرياتيل (09xxxxxxxx)', 'رصيد 10000|10$', 'باقة إنترنت|8$')">
-        <div class="card-top"><div class="card-brand">👑 KING TOP</div><div class="card-icon">📱</div><div class="pedestal"></div></div>
-        <div class="card-name">رصيد Syriatel</div>
-      </div>
-      <div class="card" onclick="openGame('رصيد زين العراق', 'أدخل رقم زين أو اكتب كارت', 'كارت زين 5000|5$')">
-        <div class="card-top"><div class="card-brand">👑 KING TOP</div><div class="card-icon">🟣</div><div class="pedestal"></div></div>
-        <div class="card-name">رصيد زين العراق</div>
-      </div>
-      <div class="card" onclick="openGame('ترك تيليكوم', 'أدخل الرقم التركي (05xxxxxxxxx)', 'رصيد / باقة|5$')">
-        <div class="card-top"><div class="card-brand">👑 KING TOP</div><div class="card-icon">🔵</div><div class="pedestal"></div></div>
-        <div class="card-name">ترك تيليكوم</div>
-      </div>
-      <div class="card" onclick="openGame('تروكسيل', 'أدخل الرقم التركي (05xxxxxxxxx)', 'رصيد / باقة|5$')">
-        <div class="card-top"><div class="card-brand">👑 KING TOP</div><div class="card-icon">📶</div><div class="pedestal"></div></div>
-        <div class="card-name">تروكسيل</div>
-      </div>
-      <div class="card" onclick="openGame('آسيا سيل', 'أدخل رقم آسيا سيل', 'كارت آسيا 5000|5$')">
-        <div class="card-top"><div class="card-brand">👑 KING TOP</div><div class="card-icon">🔴</div><div class="pedestal"></div></div>
-        <div class="card-name">آسيا سيل</div>
+      <div class="grid">
+        <a href="#pkg-ff" class="card">
+          <div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#ea580c"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="26">FF</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">FIRE 🔥</text></svg></div>
+          <div class="card-txt">فري فاير</div>
+          <div class="card-sub">عرض الباقات</div>
+        </a>
+        <a href="#pkg-pubg" class="card">
+          <div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#f59e0b"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="20">PUBG</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">GLOBAL</text></svg></div>
+          <div class="card-txt">بوبجي عالمي</div>
+          <div class="card-sub">عرض الباقات</div>
+        </a>
+        <a href="#pkg-pubglite" class="card">
+          <div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0284c7"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="20">PUBG</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">LITE</text></svg></div>
+          <div class="card-txt">بوبجي لايت</div>
+          <div class="card-sub">عرض الباقات</div>
+        </a>
+        <a href="#pkg-coc" class="card">
+          <div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#d97706"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">COC</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">CLANS ⚔️</text></svg></div>
+          <div class="card-txt">كلاش أوف كلانس</div>
+          <div class="card-sub">عرض الباقات</div>
+        </a>
+        <a href="#pkg-cr" class="card">
+          <div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#2563eb"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="24">CR</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">ROYALE 👑</text></svg></div>
+          <div class="card-txt">كلاش رويال</div>
+          <div class="card-sub">عرض الباقات</div>
+        </a>
+        <a href="#pkg-jawaker" class="card">
+          <div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#b91c1c"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="26">♠️</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">JAWAKER</text></svg></div>
+          <div class="card-txt">جواكر</div>
+          <div class="card-sub">عرض الباقات</div>
+        </a>
       </div>
     </div>
-  </div>
 
-  <div id="packagesView" class="hidden">
-    <div class="sec-title">
-      <span id="selectedGameTitle">باقات اللعبة</span>
-      <button class="back-btn" onclick="goHome()">الأقسام ➔</button>
+    <!-- 3. باقات فري فاير -->
+    <div id="pkg-ff" class="page-view">
+      <div class="nav-bar"><div class="section-title">🔥 باقات فري فاير</div><a href="#cat-games" class="back-btn">رجوع للألعاب ➔</a></div>
+      <div class="grid">
+        <a href="#order-ff-100" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#ea580c"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="24">💎</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">100</text></svg></div><div class="card-txt">100 جوهرة</div><div class="pkg-price">1.1$</div></a>
+        <a href="#order-ff-310" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#ea580c"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="24">💎</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">310</text></svg></div><div class="card-txt">310 جوهرة</div><div class="pkg-price">3.2$</div></a>
+        <a href="#order-ff-520" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#ea580c"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="24">💎</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">520</text></svg></div><div class="card-txt">520 جوهرة</div><div class="pkg-price">5.2$</div></a>
+        <a href="#order-ff-1060" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#ea580c"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="24">💎</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">1060</text></svg></div><div class="card-txt">1060 جوهرة</div><div class="pkg-price">10.5$</div></a>
+        <a href="#order-ff-weekly" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#d97706"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">VIP</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">WEEKLY</text></svg></div><div class="card-txt">عضوية أسبوعية</div><div class="pkg-price">2.2$</div></a>
+        <a href="#order-ff-monthly" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#b45309"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">VIP</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">MONTHLY</text></svg></div><div class="card-txt">عضوية شهرية</div><div class="pkg-price">10$</div></a>
+      </div>
     </div>
-    <div class="pkg-grid" id="pkgContainer"></div>
-  </div>
-</div>
 
-<div class="bottom-bar">
-  <button class="btn-login" id="loginDisplay" onclick="openAuth('تسجيل الدخول')">تسجيل الدخول ↪</button>
-  <button class="btn-reg" onclick="openAuth('إنشاء حساب جديد')">إنشاء حساب 👤+</button>
-</div>
-
-<div class="modal" id="orderModal">
-  <div class="modal-box">
-    <h3 id="orderTitle">إتمام الطلب</h3>
-    <p id="orderSummary" style="font-size:13px; color:#ccc; margin-bottom:10px;"></p>
-
-    <div style="text-align:right; font-size:13px; font-weight:bold;">1. أدخل ID اللاعب أو رقم الهاتف:</div>
-    <input type="text" id="accountInput" placeholder="أدخل ID اللاعب أو الرقم">
-
-    <div style="text-align:right; font-size:13px; font-weight:bold;">2. اختر طريقة الدفع:</div>
-    <select id="paySelect">
-      <option value="الدفع اليدوي">💵 الدفع اليدوي</option>
-      <option value="شام كاش">💳 شام كاش</option>
-      <option value="محفظة الثقة">🛡️ محفظة الثقة</option>
-    </select>
-
-    <div class="modal-btns">
-      <button class="btn-ok" onclick="sendToWhatsapp()">إرسال عبر واتساب 💬</button>
-      <button class="btn-no" onclick="closeModal('orderModal')">إلغاء</button>
+    <!-- باقات بوبجي عالمي -->
+    <div id="pkg-pubg" class="page-view">
+      <div class="nav-bar"><div class="section-title">🎯 باقات بوبجي عالمي</div><a href="#cat-games" class="back-btn">رجوع للألعاب ➔</a></div>
+      <div class="grid">
+        <a href="#order-pubg-60" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#f59e0b"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">UC</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">60</text></svg></div><div class="card-txt">60 UC</div><div class="pkg-price">1$</div></a>
+        <a href="#order-pubg-325" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#f59e0b"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">UC</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">325</text></svg></div><div class="card-txt">325 UC</div><div class="pkg-price">5$</div></a>
+        <a href="#order-pubg-660" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#f59e0b"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">UC</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">660</text></svg></div><div class="card-txt">660 UC</div><div class="pkg-price">10$</div></a>
+        <a href="#order-pubg-1800" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#f59e0b"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">UC</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">1800</text></svg></div><div class="card-txt">1800 UC</div><div class="pkg-price">25$</div></a>
+      </div>
     </div>
-  </div>
-</div>
 
-<div class="modal" id="cartModal">
-  <div class="modal-box">
-    <h3>🛒 سلة المشتريات</h3>
-    <div id="cartList" style="margin:12px 0; text-align:right; font-size:13px;"></div>
-    <div class="modal-btns">
-      <button class="btn-ok" id="checkoutBtn" onclick="checkoutCart()">إتمام الطلب ✅</button>
-      <button class="btn-no" onclick="closeModal('cartModal')">متابعة التسوق</button>
+    <!-- باقات بوبجي لايت -->
+    <div id="pkg-pubglite" class="page-view">
+      <div class="nav-bar"><div class="section-title">🪂 باقات بوبجي لايت</div><a href="#cat-games" class="back-btn">رجوع للألعاب ➔</a></div>
+      <div class="grid">
+        <a href="#order-pubglite-96" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0284c7"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">BC</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">96</text></svg></div><div class="card-txt">96 BC</div><div class="pkg-price">1.5$</div></a>
+        <a href="#order-pubglite-300" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0284c7"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">BC</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">300</text></svg></div><div class="card-txt">300 BC</div><div class="pkg-price">4.5$</div></a>
+      </div>
     </div>
-  </div>
-</div>
 
-<div class="modal" id="authModal">
-  <div class="modal-box">
-    <h3 id="authHeading">تسجيل الدخول</h3>
-    <input type="text" id="userNameInput" placeholder="الاسم أو البريد">
-    <input type="password" placeholder="كلمة المرور">
-    <div class="modal-btns">
-      <button class="btn-ok" onclick="saveUser()">متابعة</button>
-      <button class="btn-no" onclick="closeModal('authModal')">إغلاق</button>
+    <!-- باقات كلاش أوف كلانس -->
+    <div id="pkg-coc" class="page-view">
+      <div class="nav-bar"><div class="section-title">⚔️ باقات كلاش أوف كلانس</div><a href="#cat-games" class="back-btn">رجوع للألعاب ➔</a></div>
+      <div class="grid">
+        <a href="#order-coc-80" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#d97706"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">💎</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">80</text></svg></div><div class="card-txt">80 جوهرة</div><div class="pkg-price">1.2$</div></a>
+        <a href="#order-coc-pass" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#b45309"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="20">PASS</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">GOLD</text></svg></div><div class="card-txt">تذكرة ذهبية</div><div class="pkg-price">7.5$</div></a>
+      </div>
     </div>
+
+    <!-- باقات كلاش رويال -->
+    <div id="pkg-cr" class="page-view">
+      <div class="nav-bar"><div class="section-title">👑 باقات كلاش رويال</div><a href="#cat-games" class="back-btn">رجوع للألعاب ➔</a></div>
+      <div class="grid">
+        <a href="#order-cr-80" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#2563eb"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">💎</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">80</text></svg></div><div class="card-txt">80 جوهرة</div><div class="pkg-price">1.2$</div></a>
+        <a href="#order-cr-pass" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#1d4ed8"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="20">PASS</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">DIAMOND</text></svg></div><div class="card-txt">باس ماسي</div><div class="pkg-price">12.5$</div></a>
+      </div>
+    </div>
+
+    <!-- باقات جواكر -->
+    <div id="pkg-jawaker" class="page-view">
+      <div class="nav-bar"><div class="section-title">♠️ باقات جواكر</div><a href="#cat-games" class="back-btn">رجوع للألعاب ➔</a></div>
+      <div class="grid">
+        <a href="#order-jawaker-10k" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#b91c1c"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="24">♠️</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">10,000</text></svg></div><div class="card-txt">10,000 توكنز</div><div class="pkg-price">1.5$</div></a>
+        <a href="#order-jawaker-35k" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#b91c1c"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="24">♠️</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">35,000</text></svg></div><div class="card-txt">35,000 توكنز</div><div class="pkg-price">4.5$</div></a>
+      </div>
+    </div>
+
+    <!-- قسم الرصيد والاتصالات -->
+    <div id="cat-telecom" class="page-view">
+      <div class="nav-bar"><div class="section-title">📱 الرصيد والاتصالات</div><a href="#home" class="back-btn">رجوع للأقسام ➔</a></div>
+      <div class="grid">
+        <a href="#pkg-mtn" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#eab308"/><text x="50" y="54" text-anchor="middle" fill="#111827" font-weight="900" font-size="24">MTN</text><text x="50" y="79" text-anchor="middle" fill="#111827" font-weight="700" font-size="11">SYRIA</text></svg></div><div class="card-txt">رصيد MTN</div><div class="card-sub">عرض الباقات</div></a>
+        <a href="#pkg-syriatel" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#dc2626"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">SYRIATEL</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">سيرياتيل</text></svg></div><div class="card-txt">رصيد Syriatel</div><div class="card-sub">عرض الباقات</div></a>
+        <a href="#pkg-turkcell" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#2563eb"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">TURKCELL</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">🇹🇷</text></svg></div><div class="card-txt">تروكسيل</div><div class="card-sub">عرض الباقات</div></a>
+      </div>
+    </div>
+
+    <div id="pkg-mtn" class="page-view">
+      <div class="nav-bar"><div class="section-title">باقات MTN</div><a href="#cat-telecom" class="back-btn">رجوع ➔</a></div>
+      <div class="grid">
+        <a href="#order-mtn-5k" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#eab308"/><text x="50" y="54" text-anchor="middle" fill="#111827" font-weight="900" font-size="22">5000</text><text x="50" y="79" text-anchor="middle" fill="#111827" font-weight="700" font-size="11">MTN</text></svg></div><div class="card-txt">وحدات 5000</div><div class="pkg-price">0.6$</div></a>
+        <a href="#order-mtn-15k" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#eab308"/><text x="50" y="54" text-anchor="middle" fill="#111827" font-weight="900" font-size="20">15000</text><text x="50" y="79" text-anchor="middle" fill="#111827" font-weight="700" font-size="11">MTN</text></svg></div><div class="card-txt">وحدات 15000</div><div class="pkg-price">1.6$</div></a>
+      </div>
+    </div>
+
+    <div id="pkg-syriatel" class="page-view">
+      <div class="nav-bar"><div class="section-title">باقات Syriatel</div><a href="#cat-telecom" class="back-btn">رجوع ➔</a></div>
+      <div class="grid">
+        <a href="#order-syr-5k" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#dc2626"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">5000</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">SYRIATEL</text></svg></div><div class="card-txt">وحدات 5000</div><div class="pkg-price">0.6$</div></a>
+        <a href="#order-syr-15k" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#dc2626"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="20">15000</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">SYRIATEL</text></svg></div><div class="card-txt">وحدات 15000</div><div class="pkg-price">1.6$</div></a>
+      </div>
+    </div>
+
+    <div id="pkg-turkcell" class="page-view">
+      <div class="nav-bar"><div class="section-title">باقات تروكسيل</div><a href="#cat-telecom" class="back-btn">رجوع ➔</a></div>
+      <div class="grid">
+        <a href="#order-tr-100" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#2563eb"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">100 TL</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">TURKCELL</text></svg></div><div class="card-txt">100 ليرة</div><div class="pkg-price">3.3$</div></a>
+      </div>
+    </div>
+
+    <!-- قسم الاشتراكات -->
+    <div id="cat-subs" class="page-view">
+      <div class="nav-bar"><div class="section-title">📺 الاشتراكات الرقمية</div><a href="#home" class="back-btn">رجوع للأقسام ➔</a></div>
+      <div class="grid">
+        <a href="#pkg-netflix" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#b91c1c"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="28">N</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">NETFLIX</text></svg></div><div class="card-txt">نتفليكس</div><div class="card-sub">عرض الباقات</div></a>
+        <a href="#pkg-canva" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#4f46e5"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="28">C</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">CANVA PRO</text></svg></div><div class="card-txt">كانفا برو</div><div class="card-sub">عرض الباقات</div></a>
+      </div>
+    </div>
+
+    <div id="pkg-netflix" class="page-view">
+      <div class="nav-bar"><div class="section-title">باقات نتفليكس</div><a href="#cat-subs" class="back-btn">رجوع ➔</a></div>
+      <div class="grid">
+        <a href="#order-nf-1m" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#b91c1c"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="26">N</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">1 MONTH</text></svg></div><div class="card-txt">ملف خاص شهر</div><div class="pkg-price">3.5$</div></a>
+        <a href="#order-nf-full" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#b91c1c"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="26">N</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">FULL</text></svg></div><div class="card-txt">حساب كامل شهر</div><div class="pkg-price">11$</div></a>
+      </div>
+    </div>
+
+    <div id="pkg-canva" class="page-view">
+      <div class="nav-bar"><div class="section-title">باقات كانفا برو</div><a href="#cat-subs" class="back-btn">رجوع ➔</a></div>
+      <div class="grid">
+        <a href="#order-canva-1m" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#4f46e5"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="26">C</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">1 MONTH</text></svg></div><div class="card-txt">اشتراك شهر</div><div class="pkg-price">1.5$</div></a>
+        <a href="#order-canva-1y" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#4f46e5"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="26">C</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">1 YEAR</text></svg></div><div class="card-txt">اشتراك سنة</div><div class="pkg-price">5$</div></a>
+      </div>
+    </div>
+
+    <!-- قسم دعم الصفحات -->
+    <div id="cat-social" class="page-view">
+      <div class="nav-bar"><div class="section-title">🚀 دعم الصفحات</div><a href="#home" class="back-btn">رجوع للأقسام ➔</a></div>
+      <div class="grid">
+        <a href="#pkg-insta" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#db2777"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="28">📸</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">INSTAGRAM</text></svg></div><div class="card-txt">دعم انستغرام</div><div class="card-sub">عرض الباقات</div></a>
+        <a href="#pkg-tiktok" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0891b2"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="28">🎵</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">TIKTOK</text></svg></div><div class="card-txt">دعم تيك توك</div><div class="card-sub">عرض الباقات</div></a>
+      </div>
+    </div>
+
+    <div id="pkg-insta" class="page-view">
+      <div class="nav-bar"><div class="section-title">باقات انستغرام</div><a href="#cat-social" class="back-btn">رجوع ➔</a></div>
+      <div class="grid">
+        <a href="#order-insta-1k" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#db2777"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">1K</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">FOLLOWERS</text></svg></div><div class="card-txt">1000 متابع</div><div class="pkg-price">1.5$</div></a>
+        <a href="#order-insta-likes" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#db2777"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">1K</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">LIKES</text></svg></div><div class="card-txt">1000 لايك</div><div class="pkg-price">0.7$</div></a>
+      </div>
+    </div>
+
+    <div id="pkg-tiktok" class="page-view">
+      <div class="nav-bar"><div class="section-title">باقات تيك توك</div><a href="#cat-social" class="back-btn">رجوع ➔</a></div>
+      <div class="grid">
+        <a href="#order-tiktok-1k" class="card"><div class="card-bg"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0891b2"/><text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">1K</text><text x="50" y="79" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">FOLLOWERS</text></svg></div><div class="card-txt">1000 متابع</div><div class="pkg-price">2.5$</div></a>
+      </div>
+    </div>
+
+    <!-- حاوية صفحات تأكيد الطلب (يتم توليدها لكل باقة مع خيارات الدفع الثلاثة) -->
+    <div id="order-pages-container"></div>
+
   </div>
-</div>
 
-<script>
-  // الرقم المعتمد (+84 99 535 91 08) بصيغة wa.me الصحيحة
-  const WHATSAPP_NUM = "84995359108";
+  <script>
+    var orders = [
+      { id: "order-ff-100", back: "pkg-ff", service: "فري فاير", pkg: "100 جوهرة", price: "1.1$", label: "أدخل ID حساب فري فاير:", ph: "15129530432" },
+      { id: "order-ff-310", back: "pkg-ff", service: "فري فاير", pkg: "310 جوهرة", price: "3.2$", label: "أدخل ID حساب فري فاير:", ph: "15129530432" },
+      { id: "order-ff-520", back: "pkg-ff", service: "فري فاير", pkg: "520 جوهرة", price: "5.2$", label: "أدخل ID حساب فري فاير:", ph: "15129530432" },
+      { id: "order-ff-1060", back: "pkg-ff", service: "فري فاير", pkg: "1060 جوهرة", price: "10.5$", label: "أدخل ID حساب فري فاير:", ph: "15129530432" },
+      { id: "order-ff-weekly", back: "pkg-ff", service: "فري فاير", pkg: "عضوية أسبوعية", price: "2.2$", label: "أدخل ID حساب فري فاير:", ph: "15129530432" },
+      { id: "order-ff-monthly", back: "pkg-ff", service: "فري فاير", pkg: "عضوية شهرية", price: "10$", label: "أدخل ID حساب فري فاير:", ph: "15129530432" },
+      { id: "order-pubg-60", back: "pkg-pubg", service: "بوبجي عالمي", pkg: "60 UC", price: "1$", label: "أدخل ID حساب بوبجي:", ph: "5123456789" },
+      { id: "order-pubg-325", back: "pkg-pubg", service: "بوبجي عالمي", pkg: "325 UC", price: "5$", label: "أدخل ID حساب بوبجي:", ph: "5123456789" },
+      { id: "order-pubg-660", back: "pkg-pubg", service: "بوبجي عالمي", pkg: "660 UC", price: "10$", label: "أدخل ID حساب بوبجي:", ph: "5123456789" },
+      { id: "order-pubg-1800", back: "pkg-pubg", service: "بوبجي عالمي", pkg: "1800 UC", price: "25$", label: "أدخل ID حساب بوبجي:", ph: "5123456789" },
+      { id: "order-pubglite-96", back: "pkg-pubglite", service: "بوبجي لايت", pkg: "96 BC", price: "1.5$", label: "أدخل ID بوبجي لايت:", ph: "7123456789" },
+      { id: "order-pubglite-300", back: "pkg-pubglite", service: "بوبجي لايت", pkg: "300 BC", price: "4.5$", label: "أدخل ID بوبجي لايت:", ph: "7123456789" },
+      { id: "order-coc-80", back: "pkg-coc", service: "كلاش أوف كلانس", pkg: "80 جوهرة", price: "1.2$", label: "أدخل Tag القرية (#):", ph: "#XXXXXX" },
+      { id: "order-coc-pass", back: "pkg-coc", service: "كلاش أوف كلانس", pkg: "تذكرة ذهبية", price: "7.5$", label: "أدخل Tag القرية (#):", ph: "#XXXXXX" },
+      { id: "order-cr-80", back: "pkg-cr", service: "كلاش رويال", pkg: "80 جوهرة", price: "1.2$", label: "أدخل Tag الحساب (#):", ph: "#XXXXXX" },
+      { id: "order-cr-pass", back: "pkg-cr", service: "كلاش رويال", pkg: "باس ماسي", price: "12.5$", label: "أدخل Tag الحساب (#):", ph: "#XXXXXX" },
+      { id: "order-jawaker-10k", back: "pkg-jawaker", service: "جواكر", pkg: "10,000 توكنز", price: "1.5$", label: "أدخل رقم اللاعب في جواكر:", ph: "123456" },
+      { id: "order-jawaker-35k", back: "pkg-jawaker", service: "جواكر", pkg: "35,000 توكنز", price: "4.5$", label: "أدخل رقم اللاعب في جواكر:", ph: "123456" },
+      { id: "order-mtn-5k", back: "pkg-mtn", service: "رصيد MTN", pkg: "وحدات 5000", price: "0.6$", label: "أدخل رقم MTN:", ph: "09xxxxxxxx" },
+      { id: "order-mtn-15k", back: "pkg-mtn", service: "رصيد MTN", pkg: "وحدات 15000", price: "1.6$", label: "أدخل رقم MTN:", ph: "09xxxxxxxx" },
+      { id: "order-syr-5k", back: "pkg-syriatel", service: "رصيد Syriatel", pkg: "وحدات 5000", price: "0.6$", label: "أدخل رقم سيرياتيل:", ph: "09xxxxxxxx" },
+      { id: "order-syr-15k", back: "pkg-syriatel", service: "رصيد Syriatel", pkg: "وحدات 15000", price: "1.6$", label: "أدخل رقم سيرياتيل:", ph: "09xxxxxxxx" },
+      { id: "order-tr-100", back: "pkg-turkcell", service: "تروكسيل", pkg: "100 ليرة", price: "3.3$", label: "أدخل الرقم التركي:", ph: "05xxxxxxxxx" },
+      { id: "order-nf-1m", back: "pkg-netflix", service: "نتفليكس", pkg: "ملف خاص شهر", price: "3.5$", label: "أدخل بريدك الإلكتروني:", ph: "example@mail.com" },
+      { id: "order-nf-full", back: "pkg-netflix", service: "نتفليكس", pkg: "حساب كامل شهر", price: "11$", label: "أدخل بريدك الإلكتروني:", ph: "example@mail.com" },
+      { id: "order-canva-1m", back: "pkg-canva", service: "كانفا برو", pkg: "اشتراك شهر", price: "1.5$", label: "أدخل بريد حسابك في كانفا:", ph: "example@gmail.com" },
+      { id: "order-canva-1y", back: "pkg-canva", service: "كانفا برو", pkg: "اشتراك سنة", price: "5$", label: "أدخل بريد حسابك في كانفا:", ph: "example@gmail.com" },
+      { id: "order-insta-1k", back: "pkg-insta", service: "دعم انستغرام", pkg: "1000 متابع", price: "1.5$", label: "أدخل رابط حساب انستغرام:", ph: "https://instagram.com/..." },
+      { id: "order-insta-likes", back: "pkg-insta", service: "دعم انستغرام", pkg: "1000 لايك", price: "0.7$", label: "أدخل رابط المنشور:", ph: "https://instagram.com/p/..." },
+      { id: "order-tiktok-1k", back: "pkg-tiktok", service: "دعم تيك توك", pkg: "1000 متابع", price: "2.5$", label: "أدخل رابط حساب تيك توك:", ph: "https://tiktok.com/@..." }
+    ];
 
-  let cart = [];
-  let currentOrderItems = [];
-  let currentPlaceholder = "أدخل ID اللاعب أو الرقم";
+    var shamCode = "95f1c4c3f2194f4f68d0404acc7e84a6";
+    var thiqaNum = "003828380003";
 
-  function openGame(gameName, placeholder, ...pkgs) {
-    currentPlaceholder = placeholder;
-    document.getElementById("homeView").classList.add("hidden");
-    document.getElementById("packagesView").classList.remove("hidden");
-    document.getElementById("selectedGameTitle").textContent = gameName;
-
-    const container = document.getElementById("pkgContainer");
-    container.innerHTML = "";
-
-    pkgs.forEach(item => {
-      const parts = item.split("|");
-      const title = parts[0];
-      const price = parts[1];
-
-      const card = document.createElement("div");
-      card.className = "pkg-card";
-      card.innerHTML = `
-        <b>${title}</b>
-        <div class="pkg-price">${price}</div>
-        <button class="btn-buy" onclick="buySingle('${gameName}', '${title}', '${price}')">طلب عبر واتساب 💬</button>
-        <button class="btn-cart" onclick="addToCart('${gameName}', '${title}', '${price}')">+ أضف للسلة</button>
-      `;
-      container.appendChild(card);
-    });
-    window.scrollTo(0, 0);
-  }
-
-  function goHome() {
-    document.getElementById("packagesView").classList.add("hidden");
-    document.getElementById("homeView").classList.remove("hidden");
-  }
-
-  function buySingle(game, title, price) {
-    currentOrderItems = [{ game, title, price }];
-    document.getElementById("orderTitle").textContent = "طلب " + game;
-    document.getElementById("orderSummary").textContent = title + " - السعر: " + price;
-    document.getElementById("accountInput").placeholder = currentPlaceholder;
-    document.getElementById("accountInput").value = "";
-    document.getElementById("orderModal").classList.add("open");
-  }
-
-  function addToCart(game, title, price) {
-    cart.push({ game, title, price });
-    document.getElementById("cartBadge").textContent = cart.length;
-    alert("✅ تمت الإضافة للسلة!");
-  }
-
-  function openCart() {
-    const list = document.getElementById("cartList");
-    const btn = document.getElementById("checkoutBtn");
-    list.innerHTML = "";
-    if (cart.length === 0) {
-      list.innerHTML = "<p style='text-align:center; color:#aaa;'>السلة فارغة حالياً</p>";
-      btn.style.display = "none";
-    } else {
-      btn.style.display = "block";
-      cart.forEach((c, i) => {
-        list.innerHTML += `<div style="background:#141418; padding:8px; border-radius:8px; margin-bottom:6px; display:flex; justify-content:space-between;">
-          <span>${c.game} - ${c.title} (${c.price})</span>
-          <span style="color:#ef4444; cursor:pointer;" onclick="removeCart(${i})">حذف</span>
-        </div>`;
-      });
-    }
-    document.getElementById("cartModal").classList.add("open");
-  }
-
-  function removeCart(index) {
-    cart.splice(index, 1);
-    document.getElementById("cartBadge").textContent = cart.length;
-    openCart();
-  }
-
-  function checkoutCart() {
-    closeModal("cartModal");
-    currentOrderItems = [...cart];
-    document.getElementById("orderTitle").textContent = "إتمام طلب السلة";
-    document.getElementById("orderSummary").textContent = "عدد المنتجات: " + cart.length;
-    document.getElementById("accountInput").placeholder = "أدخل ID حسابك أو رقم هاتفك";
-    document.getElementById("accountInput").value = "";
-    document.getElementById("orderModal").classList.add("open");
-  }
-
-  function sendToWhatsapp() {
-    const acc = document.getElementById("accountInput").value.trim();
-    if (!acc) {
-      alert("يرجى إدخال ID اللاعب أو رقم الهاتف أولاً!");
-      return;
-    }
-    const pay = document.getElementById("paySelect").value;
-    let itemsText = "";
-    currentOrderItems.forEach((p, idx) => {
-      itemsText += `${idx + 1}. ${p.game} - ${p.title} (${p.price})\n`;
-    });
-
-    const msg = `مرحباً KING TOP 👑\nأريد إتمام الطلب التالي:\n\n📦 المنتجات:\n${itemsText}\n🆔 الحساب / الرقم: ${acc}\n💳 طريقة الدفع: ${pay}`;
-    const url = "https://wa.me/" + WHATSAPP_NUM + "?text=" + encodeURIComponent(msg);
-    window.open(url, "_blank");
-    closeModal("orderModal");
-  }
-
-  function filterGames() {
-    const q = document.getElementById("searchBox").value.trim().toLowerCase();
-    document.querySelectorAll(".card").forEach(card => {
-      card.style.display = card.textContent.toLowerCase().includes(q) ? "flex" : "none";
-    });
-  }
-
-  function toggleTheme() {
-    document.body.classList.toggle("light");
-  }
-
-  function openAuth(title) {
-    document.getElementById("authHeading").textContent = title;
-    document.getElementById("authModal").classList.add("open");
-  }
-
-  function saveUser() {
-    const name = document.getElementById("userNameInput").value.trim();
-    if (!name) return alert("يرجى كتابة الاسم");
-    document.getElementById("loginDisplay").textContent = "أهلاً، " + name;
-    closeModal("authModal");
-  }
-
-  function closeModal(id) {
-    document.getElementById(id).classList.remove("open");
-  }
-
-  // دخول الأدمن السري (10 ضغطات متتالية على الشعار)
-  let taps = 0;
-  let tapTimer = null;
-  function logoTap() {
-    taps++;
-    clearTimeout(tapTimer);
-    tapTimer = setTimeout(() => { taps = 0; }, 2500);
-    if (taps === 10) {
-      taps = 0;
-      const pass = prompt("🔐 أدخل كلمة سر الأدمن:");
-      if (pass) checkAdmin(pass);
-    } else {
-      goHome();
-    }
-  }
-
-  async function checkAdmin(password) {
-    try {
-      const res = await fetch("/.netlify/functions/admin", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password })
-      });
-      const data = await res.json();
-      if (data.success) {
-        alert("✅ " + data.message);
-      } else {
-        alert("❌ " + data.message);
+    function copyText(txt, btn) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt);
       }
-    } catch (e) {
-      alert("تعذر الاتصال بالسيرفر الخفي، تأكد من رفع الموقع على Netlify وضبط admin_password.");
+      var old = btn.innerText;
+      btn.innerText = "تم النسخ ✓";
+      setTimeout(function() { btn.innerText = old; }, 1500);
     }
-  }
-</script>
 
+    function submitOrder(form, service, pkg, price) {
+      var pid = form.player_id.value.trim();
+      var method = form.querySelector('input[name="pay_method"]:checked').value;
+      var payInfo = "";
+
+      if (method === "شام كاش") {
+        payInfo = "شام كاش (كود: " + shamCode + " - رشا أسد عمر)";
+      } else if (method === "محفظة الثقة") {
+        payInfo = "محفظة الثقة (رقم: " + thiqaNum + " - عمران زكوان منور)";
+      } else {
+        payInfo = "دفع يدوي";
+      }
+
+      form.text.value =
+        "طلب جديد من متجر KING TOP 👑\n" +
+        "• الخدمة: " + service + "\n" +
+        "• الباقة: " + pkg + " (" + price + ")\n" +
+        "• البيانات/ID: " + pid + "\n" +
+        "• طريقة الدفع: " + payInfo;
+    }
+
+    var container = document.getElementById("order-pages-container");
+    var html = "";
+    for (var i = 0; i < orders.length; i++) {
+      var o = orders[i];
+      html +=
+        '<div id="' + o.id + '" class="page-view">' +
+          '<div class="nav-bar"><div class="section-title">تأكيد الطلب</div><a href="#' + o.back + '" class="back-btn">رجوع ➔</a></div>' +
+          '<div class="order-card">' +
+            '<div class="order-summary">' + o.service + ' — ' + o.pkg + ' (' + o.price + ')</div>' +
+            '<form action="https://wa.me/84995359108" method="get" target="_blank" onsubmit="submitOrder(this, \'' + o.service + '\', \'' + o.pkg + '\', \'' + o.price + '\')">' +
+              '<input type="hidden" name="text" value="">' +
+              '<div class="form-group">' +
+                '<label>' + o.label + '</label>' +
+                '<input type="text" name="player_id" required placeholder="' + o.ph + '">' +
+              '</div>' +
+              '<div class="form-group">' +
+                '<label>اختر طريقة الدفع:</label>' +
+                '<div class="pay-options">' +
+                  '<div>' +
+                    '<input type="radio" name="pay_method" id="sham-' + o.id + '" value="شام كاش" class="pay-radio r-sham" checked>' +
+                    '<label for="sham-' + o.id + '" class="pay-label">💳 شام كاش</label>' +
+                  '</div>' +
+                  '<div>' +
+                    '<input type="radio" name="pay_method" id="thiqa-' + o.id + '" value="محفظة الثقة" class="pay-radio r-thiqa">' +
+                    '<label for="thiqa-' + o.id + '" class="pay-label">🛡️ محفظة الثقة</label>' +
+                  '</div>' +
+                  '<div>' +
+                    '<input type="radio" name="pay_method" id="manual-' + o.id + '" value="دفع يدوي" class="pay-radio r-manual">' +
+                    '<label for="manual-' + o.id + '" class="pay-label">🤝 دفع يدوي</label>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="pay-details d-sham">' +
+                '<div style="font-weight:800; color:#f59e0b; margin-bottom:4px;">التحويل عبر شام كاش (رشا أسد عمر)</div>' +
+                '<img src="shamcash-qr.jpg" alt="QR شام كاش" class="qr-img" onerror="this.style.display=\'none\'">' +
+                '<div class="code-box">' + shamCode + '</div>' +
+                '<button type="button" class="copy-btn" onclick="copyText(\'' + shamCode + '\', this)">نسخ كود شام كاش 📋</button>' +
+              '</div>' +
+
+              '<div class="pay-details d-thiqa">' +
+                '<div style="font-weight:800; color:#10b981; margin-bottom:4px;">التحويل عبر محفظة الثقة (عمران زكوان منور)</div>' +
+                '<div class="code-box" style="font-size:1.05rem; font-weight:900;">' + thiqaNum + '</div>' +
+                '<button type="button" class="copy-btn" onclick="copyText(\'' + thiqaNum + '\', this)">نسخ رقم محفظة الثقة 📋</button>' +
+              '</div>' +
+
+              '<div class="pay-details d-manual">' +
+                '<div style="font-weight:800; color:#94a3b8;">التنسيق للدفع اليدوي مباشرة عبر محادثة واتساب بعد إرسال الطلب.</div>' +
+              '</div>' +
+
+              '<button type="submit" class="btn-primary">تأكيد وإرسال عبر واتساب 💬</button>' +
+            '</form>' +
+          '</div>' +
+        '</div>';
+    }
+    container.innerHTML = html;
+  </script>
 </body>
 </html>
